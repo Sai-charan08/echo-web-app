@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Input Utility</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #fff;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    width: 420px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+textarea {
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    resize: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.preview {
+    margin-top: 20px;
+    background: rgba(0,0,0,0.2);
+    padding: 15px;
+    border-radius: 10px;
+    min-height: 60px;
+}
+
+.buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.copy {
+    background: #00c6ff;
+    color: #000;
+}
+
+.clear {
+    background: #ff4d4d;
+    color: #fff;
+}
+
+button:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+.footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.7;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Smart Input Utility</h1>
+
+    <textarea id="userInput" placeholder="Type something useful here..."></textarea>
+
+    <div class="info">
+        <span id="charCount">0 characters</span>
+        <span id="wordCount">0 words</span>
+    </div>
+
+    <div class="preview" id="preview">
+        Live preview will appear here...
+    </div>
+
+    <div class="buttons">
+        <button class="copy" onclick="copyText()">Copy</button>
+        <button class="clear" onclick="clearText()">Clear</button>
+    </div>
+
+    <div class="footer">
+        Professional Web Utility | Echo + Text Tools
+    </div>
+</div>
+
+<script>
+const input = document.getElementById("userInput");
+const preview = document.getElementById("preview");
+const charCount = document.getElementById("charCount");
+const wordCount = document.getElementById("wordCount");
+
+input.addEventListener("input", () => {
+    const text = input.value;
+
+    preview.textContent = text || "Live preview will appear here...";
+    charCount.textContent = text.length + " characters";
+    wordCount.textContent = text.trim() === "" ? 
+        "0 words" : 
+        text.trim().split(/\s+/).length + " words";
+});
+
+function copyText() {
+    if (input.value.trim() === "") {
+        alert("Nothing to copy!");
+        return;
+    }
+    navigator.clipboard.writeText(input.value);
+    alert("Copied to clipboard!");
+}
+
+function clearText() {
+    input.value = "";
+    preview.textContent = "Live preview will appear here...";
+    charCount.textContent = "0 characters";
+    wordCount.textContent = "0 words";
+}
+</script>
+
+</body>
+</html>
